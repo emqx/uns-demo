@@ -31,7 +31,7 @@ Please refer to [software preparation](docs/software.md).
 
 ## Run the application
 **Steps**
-- Copy `.env.example` to `.env` and modify the values accordingly.
+- Copy `.env.example` to `.env` and modify the values accordingly. If you use broker.emqx.io, set `MQTT_USERNAME` to a unique, hard-to-guess username, for example a long random string, and use the same username in the NeuronEX Sparkplug app that reports data to the broker.
 - Run sparkplug mcp server
 ```bash
   uv run spb_server.py

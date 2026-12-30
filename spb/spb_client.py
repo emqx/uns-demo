@@ -6,6 +6,7 @@ import json
 import time
 from pandas import Timestamp
 import random
+import secrets
 from dotenv import load_dotenv
 
 from db.td import DB as TDDB
@@ -18,7 +19,9 @@ class SparkPlugBClient:
         self.client = None
         self.broker = os.getenv("MQTT_BROKER")
         self.port = int(os.getenv("MQTT_PORT", 1883))
-        self.username = os.getenv("MQTT_USERNAME")
+        # broker.emqx.io gives each username its own topic space. Use the same
+        # username in the NeuronEX Sparkplug app that reports data to the broker.
+        self.username = os.getenv("MQTT_USERNAME") or f"emqx-{secrets.token_hex(8)}"
         self.password = os.getenv("MQTT_PASSWORD")
 
         self.device_tag_alias = {}
@@ -188,8 +191,8 @@ class SparkPlugBClient:
         self.client.on_connect = self.__on_connect
         self.client.on_message = self.__on_message
         try:
-            if self.username and self.password:
-                self.client.username_pw_set(self.username, self.password)
+            print(f"Username: {self.username}")
+            self.client.username_pw_set(self.username, self.password or None)
             self.client.connect(self.broker, self.port, 60)
             self.client.loop_start()
             logging.info(f"Connected to MQTT broker at {self.broker}:{self.port}")
