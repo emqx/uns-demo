@@ -18,6 +18,7 @@ demo
 - Create a Sparkplug north application to report the data to EMQX.
   - Group name is `factory_1` 
   - Node name is `assembly_1`
+  - If you use broker.emqx.io, set the username to the `MQTT_USERNAME` value in `.env`, so that the demo receives the data.
 
 ## Setup timeseries database
 
